@@ -1,0 +1,53 @@
+# ============================================================================
+#  Plantilla de pines - Cerradura FPGA (Core EP4CE6, EP4CE6E22C8)
+#  1) Copia estas lineas a tu archivo .qsf (o usa Pin Planner).
+#  2) Reemplaza cada PIN_XX por el pin REAL donde cableaste cada senal
+#     (mira la serigrafia de tu placa Core EP4CE6 / su esquematico).
+# ============================================================================
+set_global_assignment -name DEVICE EP4CE6E22C8
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+
+# Reloj 50 MHz (en la mayoria de placas Core EP4CE6 es PIN_23; verificalo)
+set_location_assignment PIN_23 -to clk
+
+# Teclado 4x4  (filas = salidas, columnas = entradas)
+set_location_assignment PIN_49 -to kp_row[0]
+set_location_assignment PIN_50 -to kp_row[1]
+set_location_assignment PIN_51 -to kp_row[2]
+set_location_assignment PIN_52 -to kp_row[3]
+set_location_assignment PIN_53 -to kp_col[0]
+set_location_assignment PIN_54 -to kp_col[1]
+set_location_assignment PIN_55 -to kp_col[2]
+set_location_assignment PIN_58 -to kp_col[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to kp_col[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to kp_col[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to kp_col[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to kp_col[3]
+
+# LCD 1602A (modo 4 bits). RW -> GND, V0 -> potenciometro de contraste
+set_location_assignment PIN_98 -to lcd_rs
+set_location_assignment PIN_101 -to lcd_e
+set_location_assignment PIN_110 -to lcd_d[0]   # LCD D4
+set_location_assignment PIN_111 -to lcd_d[1]   # LCD D5
+set_location_assignment PIN_112 -to lcd_d[2]   # LCD D6
+set_location_assignment PIN_113 -to lcd_d[3]   # LCD D7
+
+# RC522 (SPI) - alimentar a 3.3 V
+set_location_assignment PIN_74 -to rc_sck
+set_location_assignment PIN_75 -to rc_mosi
+set_location_assignment PIN_73 -to rc_miso
+set_location_assignment PIN_72 -to rc_sda     # SDA / SS del modulo
+set_location_assignment PIN_71 -to rc_rst
+
+# Sensor magnetico MC-38: un cable a este pin, el otro a GND
+set_location_assignment PIN_127 -to door
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to door
+
+# Bluetooth (HC-05/HC-06): TXD del modulo -> bt_rx, RXD del modulo <- bt_tx
+set_location_assignment PIN_129 -to bt_rx
+set_location_assignment PIN_128 -to bt_tx
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to bt_rx
+
+# Servo y buzzer
+set_location_assignment PIN_28 -to servo
+set_location_assignment PIN_1 -to buzzer
